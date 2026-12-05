@@ -16,39 +16,48 @@
 
     <!-- CSS personalizado -->
     <link rel="stylesheet" href="index.css">
-
-    <!-- Alert de bienvenida antes de cargar la página -->
-    <script>
-        alert("¡Bienvenido/a a Mbejú Tradicional! Sabor y tradición de mi querida tierra guaraní.");
-    </script>
 </head>
 <body class="text-white">
 
     <!-- Video de fondo espacial -->
-    <video autoplay muted loop id="video-fondo">
+    <video autoplay muted loop playsinline id="video-fondo" aria-hidden="true">
         <source src="viaje-espacial.mp4" type="video/mp4">
     </video>
+
+    <!-- Audio de música (reemplaza "musica-paraguaya.mp3" por tu archivo de audio) -->
+    <audio id="audio-musica" preload="none" loop>
+        <source src="musica-paraguaya.mp3" type="audio/mpeg">
+        Tu navegador no soporta la reproducción de audio HTML5.
+    </audio>
 
     <!-- HEADER con clases de Bootstrap -->
     <header class="d-flex flex-column flex-md-row justify-content-between align-items-center p-4 mb-4 bg-dark bg-opacity-75 border-bottom border-warning border-2 rounded">
         <div class="titulo-container text-center text-md-start">
             <h1 class="m-0">Mbejú Tradicional</h1>
-            <p class="subtitulo-guaraní m-0">"Nde rory porãite" - Sabor y tradición guaraní</p>
+            <p class="subtitulo-guarani m-0">"Nde rory porãite" - Sabor y tradición guaraní</p>
         </div>
 
-        <div class="redes-container my-3 my-md-0">
-            <a href="https://wa.me/5491123698267" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i></a>
-            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook"></i></a>
-            <a href="https://www.instagram.com/richard000711" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>
-            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i></a>
-        </div>
+        <nav class="redes-container my-3 my-md-0 d-flex gap-3" aria-label="Redes sociales">
+            <a href="https://wa.me/5491123698267" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+            </a>
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                <i class="fa-brands fa-facebook" aria-hidden="true"></i>
+            </a>
+            <a href="https://www.instagram.com/richard000711" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+            </a>
+            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+            </a>
+        </nav>
 
         <div class="d-flex gap-2 flex-wrap justify-content-center">
             <button type="button" id="btn-accesibilidad" class="btn btn-warning fw-bold rounded-pill" onclick="toggleModoInclusivo()">
-                <i class="fa-solid fa-eye"></i> Modo Nocturno
+                <i class="fa-solid fa-eye" aria-hidden="true"></i> Modo Nocturno
             </button>
             <button type="button" id="btn-musica" class="btn btn-outline-warning fw-bold rounded-pill" onclick="toggleMusica()">
-                <i class="fa-solid fa-music"></i> Música Paraguaya
+                <i class="fa-solid fa-music" aria-hidden="true"></i> Música Paraguaya
             </button>
         </div>
     </header>
@@ -66,7 +75,7 @@
                         <h2>Ingredientes</h2>
                         <ul class="mb-0">
                             <li>Huevos</li>
-                            <li>Queso de Campo o Queso fresco (Preferencia el queso de campo)</li>
+                            <li>Queso de Campo o Queso fresco (preferencia el queso de campo)</li>
                             <li>Almidón de mandioca</li>
                             <li>Manteca</li>
                             <li>Leche</li>
@@ -84,12 +93,12 @@
                     <div class="row g-3">
                         <div class="col-md-6">
                             <div class="foto">
-                                <img src="Mbeju_mundo.png" class="img-fluid" alt="Un sabor que une al mundo">
+                                <img src="Mbeju_mundo.png" class="img-fluid rounded" alt="Mbejú representando un sabor que une al mundo">
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="foto">
-                                <img src="Mapa-mbeju.png" class="img-fluid" alt="¡El mbejú conquistando el planeta!">
+                                <img src="Mapa-mbeju.png" class="img-fluid rounded" alt="Mapa ilustrado del mbejú conquistando el planeta">
                             </div>
                         </div>
                     </div>
@@ -105,14 +114,14 @@
                     <!-- Video de YouTube -->
                     <div class="videos mb-3">
                         <div class="ratio ratio-16x9">
-                            <iframe src="https://www.youtube.com/embed/nB6UJUjea5Q?si=dw8Bte-jkmdcUxr8" title="Receta Mbejú" allowfullscreen></iframe>
+                            <iframe src="https://www.youtube.com/embed/nB6UJUjea5Q?si=dw8Bte-jkmdcUxr8" title="Receta de Mbejú en YouTube" allowfullscreen></iframe>
                         </div>
                     </div>
 
                     <!-- Mapa -->
                     <div class="videos mb-3">
                         <div class="ratio ratio-4x3">
-                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d210142.9764494015!2d-58.55787512187503!3d-34.61720719999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bccb2bb207d41f%3A0xf940a8015ef0ab0d!2zTWJlecO6IENhZsOp!5e0!3m2!1ses-419!2sar!4v1790853469568!5m2!1ses-419!2sar" loading="lazy"></iframe>
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d210142.9764494015!2d-58.55787512187503!3d-34.61720719999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bccb2bb207d41f%3A0xf940a8015ef0ab0d!2zTWJlecO6IENhZsOp!5e0!3m2!1ses-419!2sar!4v1790853469568!5m2!1ses-419!2sar" title="Ubicación de Mbejú Café en Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                         </div>
                     </div>
 
@@ -139,7 +148,7 @@
                 <div class="tarjeta-responsive h-100 d-flex flex-column justify-content-between p-3 rounded-4">
                     <div>
                         <div class="img-tarjeta mb-3">
-                            <img src="mbeju-clasico.png" alt="Mbejú clásico">
+                            <img src="mbeju-clasico.png" class="img-fluid w-100 rounded" alt="Mbejú clásico dorado en sartén">
                         </div>
                         <h3>Mbejú Clásico</h3>
                         <p>El que preparo siempre cuando quiero ir a lo seguro: dorado por fuera y bien tierno por dentro.</p>
@@ -153,7 +162,7 @@
                 <div class="tarjeta-responsive h-100 d-flex flex-column justify-content-between p-3 rounded-4">
                     <div>
                         <div class="img-tarjeta mb-3">
-                            <img src="mbeju-queso-campo.png" alt="Mbejú con queso de campo">
+                            <img src="mbeju-queso-campo.png" class="img-fluid w-100 rounded" alt="Mbejú con queso de campo">
                         </div>
                         <h3>Queso de Campo</h3>
                         <p>Cuando me pide un sabor bien marcado para acompañar unos mates sin apuros.</p>
@@ -167,7 +176,7 @@
                 <div class="tarjeta-responsive h-100 d-flex flex-column justify-content-between p-3 rounded-4">
                     <div>
                         <div class="img-tarjeta mb-3">
-                            <img src="mbeju-con-cocido.png" alt="Mbejú con cocido">
+                            <img src="mbeju-con-cocido.png" class="img-fluid w-100 rounded" alt="Mbejú servido junto a cocido caliente">
                         </div>
                         <h3>Con Cocido</h3>
                         <p>Mi combinación favorita de la tarde: mbejú recién sacado de la sartén y cocido bien caliente.</p>
@@ -181,7 +190,7 @@
                 <div class="tarjeta-responsive h-100 d-flex flex-column justify-content-between p-3 rounded-4">
                     <div>
                         <div class="img-tarjeta mb-3">
-                            <img src="Planeta-Mbeju.png" alt="Mbejú Espacial/Galáctica">
+                            <img src="Planeta-Mbeju.png" class="img-fluid w-100 rounded" alt="Ilustración de Mbejú Edición Espacial">
                         </div>
                         <h3>Edición Espacial</h3>
                         <p>Mi versión más jugada, con extra de queso fundido y bordes bien dorados para viajar a otra galaxia.</p>
@@ -194,26 +203,41 @@
     </section>
 
     <!-- FOOTER con Flexbox de Bootstrap -->
-    <footer class="mi-footer d-flex flex-column flex-md-row justify-content-between align-items-center p-4 mt-5 bg-dark bg-opacity-75 border-top border-warning border-2 rounded">
-        <p class="m-0">Mi barrio: Trujui, Buenos Aires</p>
-        <div class="footer-redes my-2 my-md-0">
-            <a href="https://wa.me/5491123698267" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i></a>
-            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook"></i></a>
-            <a href="https://www.instagram.com/richard000711" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>
-            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i></a>
-        </div>
-        <button type="button" class="btn btn-outline-warning btn-sm rounded-pill" onclick="mostrarDatosCreador()">
-            Datos del Creador
-        </button>
-    </footer>
+    <footer class="mi-footer p-4 mt-5 bg-dark bg-opacity-75 border-top border-warning border-2 rounded">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+            <p class="m-0">Mi barrio: Trujui, Buenos Aires</p>
 
-    <!-- Botón de contacto -->
-    <div class="text-center my-4">
-        <a href="contactos.html" class="btn btn-outline-warning btn-lg rounded-pill">Ir a Contacto</a>
-    </div>
+            <nav class="footer-redes d-flex gap-3" aria-label="Redes en el pie de página">
+                <a href="https://wa.me/5491123698267" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                </a>
+                <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                    <i class="fa-brands fa-facebook" aria-hidden="true"></i>
+                </a>
+                <a href="https://www.instagram.com/richard000711" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                </a>
+                <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                    <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+                </a>
+            </nav>
+
+            <div class="d-flex gap-2 flex-wrap justify-content-center">
+                <button type="button" class="btn btn-outline-warning btn-sm rounded-pill" onclick="mostrarDatosCreador()">
+                    Datos del Creador
+                </button>
+                <a href="contactos.html" class="btn btn-warning btn-sm fw-bold rounded-pill">Ir a Contacto</a>
+            </div>
+        </div>
+    </footer>
 
     <!-- JS de Bootstrap y nuestro JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="script.js"></script>
+    <script>
+        window.addEventListener("DOMContentLoaded", () => {
+            alert("¡Bienvenido/a a Mbejú Tradicional! Sabor y tradición de mi querida tierra guaraní.");
+        });
+    </script>
 </body>
 </html>
