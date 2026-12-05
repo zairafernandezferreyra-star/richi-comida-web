@@ -1,4 +1,4 @@
-const audioParaguay = new Audio("musica-paraguay.mp3");
+const audioParaguay = new Audio("musica-paraguaya-2.mp3");
 audioParaguay.loop = true;
 audioParaguay.volume = 0.35;
 
