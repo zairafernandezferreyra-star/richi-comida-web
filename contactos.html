@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Atrapa mis Redes! - Mbejú</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Yatra+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body class="fondo-contacto">
+
+    <div class="contenedor-juego">
+        <h1>¡Atrapa mis redes si podés! 🏃‍♂️💨</h1>
+        <p class="subtitulo-guaraní">Intentá hacerles clic... si te dejan</p>
+
+        <div style="margin-top: 20px; display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+            <a href="index.html">← Volver al Inicio (este sí se deja)</a>
+            <button type="button" class="btn-seguir" onclick="toggleModoInclusivo()">👁️ Modo nocturno</button>
+            <button type="button" class="btn-seguir" onclick="mostrarDatosCreador()">Datos del Creador</button>
+            <button type="button" id="btn-musica" class="btn-seguir" onclick="toggleMusica()">
+                <i class="fa-solid fa-music"></i> Música Paraguaya
+            </button>
+        </div>
+    </div>
+
+    <!-- Diálogo de felicitación al atrapar un ícono -->
+    <div id="dialogo-captura" class="dialogo-captura" style="display: none;">
+        <h2 id="titulo-dialogo">¡Atrapado!</h2>
+        <p id="mensaje-dialogo"></p>
+        <p id="tiempo-dialogo" class="tiempo-badge"></p>
+        <div class="acciones-dialogo">
+            <a id="enlace-red" href="#" target="_blank" rel="noopener noreferrer" class="btn-ir-red">Abrir red</a>
+            <button type="button" id="btn-seguir" class="btn-seguir">Seguir cazando</button>
+        </div>
+    </div>
+
+    <!-- Íconos fugitivos -->
+    <a href="https://wa.me/5491123698267" target="_blank" rel="noopener noreferrer" class="icono-fugitivo" id="ws" data-nombre="WhatsApp">
+        <img src="whatsapp.png" alt="WhatsApp" width="55">
+    </a>
+
+    <a href="https://www.instagram.com/richard000711" target="_blank" rel="noopener noreferrer" class="icono-fugitivo" id="ig" data-nombre="Instagram">
+        <img src="instagram.png" alt="Instagram" width="55">
+    </a>
+
+    <a href="https://facebook.com/tu_usuario" target="_blank" rel="noopener noreferrer" class="icono-fugitivo" id="fb" data-nombre="Facebook">
+        <img src="facebook.png" alt="Facebook" width="55">
+    </a>
+
+    <script src="script.js"></script>
+    <script>
+        const fugitivos = document.querySelectorAll('.icono-fugitivo');
+        const dialogo = document.getElementById('dialogo-captura');
+        const tituloDialogo = document.getElementById('titulo-dialogo');
+        const mensajeDialogo = document.getElementById('mensaje-dialogo');
+        const tiempoDialogo = document.getElementById('tiempo-dialogo');
+        const enlaceRed = document.getElementById('enlace-red');
+        const btnSeguir = document.getElementById('btn-seguir');
+
+        let inicioTiempo = null;
+        let juegoPausado = false;
+
+        const iniciales = [
+            { left: 25, top: 62 },
+            { left: 48, top: 62 },
+            { left: 70, top: 62 }
+        ];
+
+        fugitivos.forEach((icono, index) => {
+            const pos = iniciales[index] || { left: 40, top: 62 };
+            icono.style.left = (window.innerWidth * pos.left) / 100 + 'px';
+            icono.style.top = (window.innerHeight * pos.top) / 100 + 'px';
+        });
+
+        function iniciarCronometroSiHaceFalta() {
+            if (inicioTiempo === null) {
+                inicioTiempo = performance.now();
+            }
+        }
+
+        function escapar(icono) {
+            if (juegoPausado) return;
+            iniciarCronometroSiHaceFalta();
+
+            const margen = 90;
+            const maxX = Math.max(margen, window.innerWidth - margen);
+            const maxY = Math.max(margen, window.innerHeight - margen);
+
+            const nuevaX = Math.floor(Math.random() * (maxX - 30)) + 20;
+            const nuevaY = Math.floor(Math.random() * (maxY - 30)) + 20;
+            const giro = Math.floor(Math.random() * 720) - 360;
+
+            icono.style.left = `${nuevaX}px`;
+            icono.style.top = `${nuevaY}px`;
+            icono.style.transform = `rotate(${giro}deg) scale(1.15)`;
+        }
+
+        document.addEventListener('mousemove', (e) => {
+            if (juegoPausado) return;
+            iniciarCronometroSiHaceFalta();
+
+            fugitivos.forEach((icono) => {
+                const rect = icono.getBoundingClientRect();
+                const centroX = rect.left + rect.width / 2;
+                const centroY = rect.top + rect.height / 2;
+
+                const distancia = Math.hypot(e.clientX - centroX, e.clientY - centroY);
+
+                if (distancia < 55) {
+                    escapar(icono);
+                }
+            });
+        });
+
+        function obtenerDialogoPorTiempo(segundos, nombreRed) {
+            if (segundos < 2) {
+                return {
+                    titulo: '¡REFLEJOS DE MBEJÚ GALÁCTICO! ⚡',
+                    texto: `¡Ni parpadeaste y ya cazaste ${nombreRed}! Tenés más reflejos que un mbejú recién dado vuelta.`
+                };
+            } else if (segundos < 6) {
+                return {
+                    titulo: '¡Bien ahí, cazador espacial! 🎯',
+                    texto: `Le costó escaparse, pero caíste encima de ${nombreRed} como un campeón.`
+                };
+            } else if (segundos < 16) {
+                return {
+                    titulo: '¡Por fin! ¡Ya era hora! 😅',
+                    texto: `Te hizo correr media galaxia, pero ${nombreRed} ya es tuyo. Tomate un mate y descansá la muñeca.`
+                };
+            } else {
+                return {
+                    titulo: '¡EPOPEYA INTERGALÁCTICA CUMPLIDA! 🏆',
+                    texto: `Casi se recibe de fugitivo profesional ${nombreRed}, pero no te rendiste. ¡Respeto total!`
+                };
+            }
+        }
+
+        fugitivos.forEach((icono) => {
+            icono.addEventListener('click', (e) => {
+                e.preventDefault();
+                iniciarCronometroSiHaceFalta();
+
+                const segundos = Number(((performance.now() - inicioTiempo) / 1000).toFixed(2));
+                const nombreRed = icono.dataset.nombre || 'la red';
+                const info = obtenerDialogoPorTiempo(segundos, nombreRed);
+
+                juegoPausado = true;
+                tituloDialogo.textContent = info.titulo;
+                mensajeDialogo.textContent = info.texto;
+                tiempoDialogo.textContent = `Tiempo: ${segundos} s`;
+                enlaceRed.href = icono.href;
+                dialogo.style.display = 'block';
+            });
+        });
+
+        btnSeguir.addEventListener('click', () => {
+            dialogo.style.display = 'none';
+            juegoPausado = false;
+            inicioTiempo = performance.now();
+        });
+    </script>
+
+</body>
+</html>

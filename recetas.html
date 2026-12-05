@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recetas de Mbejú - Especialidades</title>
+
+    <!-- CSS de Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Yatra+One&display=swap" rel="stylesheet">
+
+    <!-- Tu CSS -->
+    <link rel="stylesheet" href="index.css">
+</head>
+<body class="text-white">
+
+    <!-- Video de fondo espacial -->
+    <video autoplay muted loop id="video-fondo">
+        <source src="viaje-espacial.mp4" type="video/mp4">
+    </video>
+
+    <!-- HEADER -->
+    <header class="d-flex flex-column flex-md-row justify-content-between align-items-center p-4 mb-4 bg-dark bg-opacity-75 border-bottom border-warning border-2 rounded">
+        <div class="titulo-container text-center text-md-start">
+            <h1 class="m-0">Recetas de Mbejú</h1>
+            <p class="subtitulo-guaraní m-0">"Nde rory porãite" - Variedades y secretos</p>
+        </div>
+        <div class="d-flex gap-2 mt-3 mt-md-0 flex-wrap justify-content-center">
+            <button type="button" class="btn btn-warning fw-bold rounded-pill" onclick="toggleModoInclusivo()">
+                <i class="fa-solid fa-eye"></i> Modo nocturno
+            </button>
+            <button type="button" id="btn-musica" class="btn btn-outline-warning fw-bold rounded-pill" onclick="toggleMusica()">
+                <i class="fa-solid fa-music"></i> Música Paraguaya
+            </button>
+            <a href="index.html" class="btn btn-outline-warning rounded-pill">← Volver al Inicio</a>
+        </div>
+    </header>
+
+    <!-- CONTENIDO DE LAS 4 RECETAS -->
+    <main class="container my-4">
+
+        <!-- Receta 1 -->
+        <article id="receta-clasico" class="card bg-dark bg-opacity-75 text-white border-warning mb-4 p-4 rounded-4">
+            <h2 class="text-warning">1. Mbejú Clásico</h2>
+            <p>Cuando preparo el clásico, busco un queso de campo tierno y sin agregados raros para lograr ese equilibrio que me encanta: dorado por fuera y suave por dentro.</p>
+            <h3 class="h5 text-warning">Lo que siempre cuido para que me salga bien:</h3>
+            <ul class="mb-0">
+                <li><strong>No amasar de más:</strong> Solo frotá con la punta de los dedos hasta formar grumos sueltos; si amasás fuerte, el almidón se apelmaza.</li>
+                <li><strong>La prueba del puñado:</strong> Aprieto un poco en la mano y tiene que armarse, pero al tocarlo con un dedo se desgrana fácil. Si queda muy seco, le sumo una cucharada de leche.</li>
+                <li><strong>Sartén a punto:</strong> Caliento la sartén un par de minutos antes, bajo el fuego a medio-bajo al poner la mezcla y presiono apenas los bordes con una cuchara.</li>
+            </ul>
+        </article>
+
+        <!-- Receta 2 -->
+        <article id="receta-queso" class="card bg-dark bg-opacity-75 text-white border-warning mb-4 p-4 rounded-4">
+            <h2 class="text-warning">2. Mbejú con Queso de Campo</h2>
+            <p>Cuando uso queso de campo con menos humedad, adapto un poco la preparación para que no me quede seco:</p>
+            <ul>
+                <li><strong>Picado o rallado parejo:</strong> Lo corto en cubitos chicos (unos 0,5 cm) o lo rallo grueso para que se reparta bien por toda la masa.</li>
+                <li><strong>Un toque más de leche:</strong> Suelo usar entre 180 y 200 ml de leche cada 500 g de almidón porque el queso absorbe más.</li>
+                <li><strong>Ojo con la sal:</strong> Como el queso ya aporta buen sabor, con media cucharadita de sal me alcanza.</li>
+            </ul>
+            <h3 class="h5 text-warning">Mis medidas de referencia (4 a 5 unidades):</h3>
+            <ul>
+                <li><strong>Almidón de mandioca:</strong> 500 g</li>
+                <li><strong>Queso de campo:</strong> 300 g (rallado grueso o en cubitos)</li>
+                <li><strong>Manteca o grasa de cerdo:</strong> 80 g</li>
+                <li><strong>Leche:</strong> 180 a 200 ml</li>
+                <li><strong>Sal:</strong> 1/2 cucharadita</li>
+            </ul>
+            <p class="mb-0"><strong>Cómo lo cocino:</strong> Fuego medio-bajo con calma, así se cocina bien por dentro antes de dorarse del todo por fuera.</p>
+        </article>
+
+        <!-- Receta 3 -->
+        <article id="receta-cocido" class="card bg-dark bg-opacity-75 text-white border-warning mb-4 p-4 rounded-4">
+            <h2 class="text-warning">3. Mbejú con Cocido</h2>
+            <h3 class="h5 text-warning">Ingredientes:</h3>
+            <ul>
+                <li><strong>Almidón de mandioca:</strong> 500 g</li>
+                <li><strong>Queso:</strong> 300 g de queso Paraguay o queso fresco/semiduro</li>
+                <li><strong>Materia grasa:</strong> 75 a 100 g de manteca o grasa de cerdo</li>
+                <li><strong>Leche:</strong> 150 ml aproximadamente</li>
+                <li><strong>Sal:</strong> 1 cucharadita</li>
+            </ul>
+            <h3 class="h5 text-warning">Cómo lo armo paso a paso:</h3>
+            <ol>
+                <li><strong>Arenado:</strong> Mezclo el almidón, la sal y la manteca con los dedos hasta tener una arena suelta.</li>
+                <li><strong>Integrar:</strong> Sumo el queso desgranado y echo la leche de a poquito hasta sentir la arena húmeda.</li>
+                <li><strong>Cocción:</strong> Pongo una porción en la sartén caliente a fuego medio y acomodo apenas los bordes con una cuchara.</li>
+                <li><strong>Dorar:</strong> Lo dejo unos 2 a 3 minutos por lado hasta que dore parejo y lo doy vuelta sin apuro.</li>
+            </ol>
+            <h3 class="h5 text-warning">Cómo preparo el Cocido:</h3>
+            <ul class="mb-0">
+                <li><strong>Cocido quemado:</strong> Pongo 5 cucharadas de yerba mate y 5 de azúcar en un recipiente apto, apoyo una brasa encendida para caramelizar y vuelco sobre 1 litro de agua hirviendo. Dejo hervir 2 minutos, saco el carbón y cuelo.</li>
+                <li><strong>Versión en hornalla:</strong> Caramelo el azúcar a fuego bajo, agrego la yerba para tostarla un instante y vuelco el agua caliente; después reposo y cuelo.</li>
+            </ul>
+        </article>
+
+        <!-- Receta 4 -->
+        <article id="receta-espacial" class="card bg-dark bg-opacity-75 text-white border-warning mb-4 p-4 rounded-4">
+            <h2 class="text-warning">4. Edición Espacial 🪐</h2>
+            <p>Esta es mi versión más espacial: doble dosis de queso fundido para que se formen cráteres dorados y bordes bien crocantes.</p>
+            <ul class="mb-0">
+                <li><strong>Cómo la hago:</strong> Arranco con la base clásica y, justo antes de darlo vuelta, espolvoreo más queso por encima para que gratine en la sartén.</li>
+                <li><strong>Toque extra:</strong> A veces le pongo una pizquita de orégano o pimienta negra antes de cerrarlo.</li>
+            </ul>
+        </article>
+
+        <div class="text-center my-4">
+            <a href="index.html" class="btn btn-outline-warning btn-lg rounded-pill">← Volver a la página principal</a>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="mi-footer d-flex flex-column flex-md-row justify-content-between align-items-center p-4 mt-5 bg-dark bg-opacity-75 border-top border-warning border-2 rounded">
+        <p class="m-0">Mi barrio: Trujui, Buenos Aires</p>
+        <div class="footer-redes my-2 my-md-0">
+            <a href="https://wa.me/5491123698267" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook"></i></a>
+            <a href="https://www.instagram.com/richard000711" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+        <button type="button" class="btn btn-outline-warning btn-sm rounded-pill" onclick="mostrarDatosCreador()">
+            Datos del Creador
+        </button>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
